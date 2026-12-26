@@ -1,18 +1,15 @@
-# hive_description
+# Hive Description
 
-URDF, meshes and drive geometry of the Hive robot. Placeholder model: box chassis, four skid-steer wheels.
+> **Not ready.** Hive is a placeholder for a future robot. There is no physical Hive yet, the model is a simple box, and the robot launch runs on mock hardware only. Nothing here is tested on real hardware or ready to use. It exists to keep the repository structure in place.
 
-Own repository so that variants of a robot (a larger chassis, different sensors) can reuse
-`hive_robot` and `hive_simulation` unchanged.
+URDF and drive geometry of the Hive robot. Placeholder model: a box chassis on four wheels.
 
-## Description contract
+## Files
 
-Any description package used with the Hive robot packages provides:
+- **urdf/robot.urdf.xacro**: The robot model, including the `ros2_control` block. Takes `hardware_plugin` as argument
+- **config/drive.yaml**: Wheel joint names, wheel radius and wheel separation. Read by the URDF and by the drive controller
+- **launch/description.launch.py**: Starts `robot_state_publisher`
 
-| Path | Content |
-|---|---|
-| `urdf/robot.urdf.xacro` | Entry point. Accepts `hardware_plugin`. Contains the `<ros2_control>` block. |
-| `config/drive.yaml` | Wheel joint names, `wheel_radius`, `wheel_separation` as `/**` ROS parameters. Read by the URDF and by the drive controller. |
-| `launch/description.launch.py` | `robot_state_publisher`. Arguments `xacro_file`, `hardware_plugin`, `use_sim_time`; passes `description_xacro` to wrappers. |
+## Variants
 
-Select another description with `description_package:=<name>` on the robot and simulation launch files.
+Another description package with the same three files can replace this one. Pass `description_package:=<name>` to the bringup and simulation launch files.

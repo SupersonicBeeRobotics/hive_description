@@ -1,0 +1,15 @@
+# Drive contract of this description.
+#
+# One source for the wheel joints and drive geometry. The URDF reads it through
+# xacro.load_yaml and the drive controller receives it as a second spawner
+# parameter file (spawner -p). '/**' matches any node name, so the file does not
+# depend on what the controller is called.
+#
+# A variant (e.g. a larger chassis) ships its own description package with the
+# same file names and keys; robot packages select it via description_package.
+/**:
+  ros__parameters:
+    left_wheel_names: [front_left_wheel_joint, rear_left_wheel_joint]
+    right_wheel_names: [front_right_wheel_joint, rear_right_wheel_joint]
+    wheel_radius: 0.1
+    wheel_separation: 0.46
